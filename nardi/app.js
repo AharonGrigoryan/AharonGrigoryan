@@ -122,14 +122,16 @@
     // dice
     let d = '';
     if (fake || G.dice) {
-      const all = fake || E.diceOf(...G.dice), rest = fake ? fake.slice() : G.turn === 'me' && G.phase !== 'roll' ? G.rest.slice() : G.turn === 'ai' ? G.rest.slice() : [];
+      // Always two dice, as on a real board. A double is four moves: four dots beside the dice count the ones left.
+      const all = fake || G.dice, rest = (fake || G.rest).slice(), twin = !fake && all[0] === all[1], left = rest.length;
       const cx = L + 3 * PW + (G.turn === 'me' ? 6 * PW + BAR : 0), w = all.length * 66;
       const P = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, 1], [-1, 1], [1, -1]], 5: [[-1, -1], [1, 1], [-1, 1], [1, -1], [0, 0]], 6: [[-1, -1], [1, 1], [-1, 1], [1, -1], [-1, 0], [1, 0]] };
       all.forEach((v, i) => {
-        const k = rest.indexOf(v), used = k < 0; if (!used) rest.splice(k, 1);
+        const k = rest.indexOf(v), used = twin ? left <= 2 * i : k < 0; if (!used) rest.splice(k, 1);
         d += `<g transform="translate(${cx - w / 2 + 33 + i * 66} ${MID}) rotate(${[-6, 5, -3, 7][i]})" opacity="${used ? .4 : 1}"><rect x="-27" y="-23" width="54" height="54" rx="11" fill="#1a0604" opacity=".5"/><rect x="-27" y="-27" width="54" height="54" rx="11" fill="${G.turn === 'me' ? '#fff8ea' : '#d9304a'}"/>${P[v].map(([x, y]) => `<circle cx="${x * 14}" cy="${y * 14}" r="5.500" fill="${G.turn === 'me' ? '#7c1428' : '#fff3e4'}"/>`).join('')}</g>`;
       });
     }
+    if (fake || G.dice) { const all = fake || G.dice; if (!fake && all[0] === all[1]) { const cx = L + 3 * PW + (G.turn === 'me' ? 6 * PW + BAR : 0) + 88; for (let i = 0; i < 4; i++) d += `<circle cx="${cx + i % 2 * 25}" cy="${MID - 12 + (i >> 1) * 25}" r="9" fill="${i < G.rest.length ? '#ffb957' : '#4a1c12'}" stroke="#3a0b10" stroke-width="2.500"/>`; } }
     $('dice').innerHTML = d;
 
     zones.forEach(z => {
@@ -151,7 +153,7 @@
     else {
       mainT = 'Հաստատել'; on = !busy && !left;
       const n = G.rest.length;
-      st = left ? (sel !== null ? 'Ընտրիր, թե ուր տանես' : `Դու գցեցիր ${diceName(G.dice)}. ընտրիր քար`) : G.steps.length ? (n ? 'Ուրիշ քայլ չունես, հաստատիր' : 'Հաստատիր քայլդ') : `${diceName(G.dice)}. քայլ չունես`;
+      st = left ? (sel !== null ? 'Ընտրիր, թե ուր տանես' : `Դու գցեցիր ${diceName(G.dice)}. ${G.dice[0] === G.dice[1] ? `մնաց ${n} քայլ` : 'ընտրիր քար'}`) : G.steps.length ? (n ? 'Ուրիշ քայլ չունես, հաստատիր' : 'Հաստատիր քայլդ') : `${diceName(G.dice)}. քայլ չունես`;
       if (!left && !G.steps.length) mainT = 'Շարունակել';
     }
     $('status').textContent = st; $('main').textContent = mainT; $('main').disabled = !on;
