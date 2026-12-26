@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Նարդի Claude-ի հետ</title>
+<meta name="claude:search" content="Playable nardi (backgammon, tavla) in Armenian against Claude, with a coach. The player rolls, moves ivory checkers on a carved walnut board and gets every move judged, with hints, take-backs, a win-chance bar, short lessons and rules. Two variants: short nardi and long nardi. Deep pomegranate red page with a wooden board.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Serif+Armenian:wdth,wght@75,700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#7c1428;--deep:#5b0b1b;--line:#a3394c;--ink:#fff3e4;--soft:#f3c9bd;--gold:#ffb957;--on:#3a0b10;--wood:#4b2314}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#470a17;--deep:#33060f;--line:#7a2636}}
+:root[data-theme=dark]{--bg:#470a17;--deep:#33060f;--line:#7a2636}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans Armenian",Sylfaen,"Mshtakan",sans-serif;overflow-x:clip;position:relative}
+.sun{position:fixed;width:min(90vw,900px);right:-260px;bottom:-300px;color:var(--deep);opacity:.55;pointer-events:none;z-index:-1}
+body{isolation:isolate}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;max-width:1300px;margin:auto;padding:14px max(16px,2vw) 10px}
+h1{font:700 32px/1.05 "Noto Serif Armenian",Sylfaen,serif;font-stretch:75%;margin:0;display:flex;align-items:center;gap:10px}
+h1 svg{width:42px;height:42px}
+header .sp{flex:1}
+.score{font-weight:600;white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,390px);gap:22px;max-width:1300px;margin:auto;padding:0 max(16px,2vw) 28px;align-items:start}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:6px 16px;background:var(--deep);cursor:pointer;font-weight:600;line-height:1.25}
+button:hover:not(:disabled){filter:brightness(1.18)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.go{background:var(--gold);color:var(--on)}
+.seg{display:flex;background:var(--deep);border-radius:12px;padding:3px}
+.seg button{background:none;min-height:44px;padding:4px 14px;border-radius:9px;font-weight:500}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--ink);color:var(--deep);font-weight:700}
+.board{position:relative;width:100%;max-width:calc((100vh - 190px)*1.31);min-width:min(100%,520px);margin:auto;aspect-ratio:990/756;filter:none}
+.board svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.board .shade{position:absolute;inset:2% 0 -2.4%;border-radius:20px;background:rgba(20,0,4,.45)}
+svg text{font-family:"Noto Sans Armenian",sans-serif;font-weight:600}
+.num{font-size:23px;fill:#e9b777}
+@media(max-width:620px){.num{font-size:34px}}
+.hit{fill:transparent;outline:none}
+.hit.src{cursor:pointer}.hit:focus-visible{stroke:var(--gold);stroke-width:5}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px auto 0;max-width:calc((100vh - 190px)*1.31);min-width:min(100%,520px)}
+.bar p{margin:0;flex:1 1 190px;font-weight:600}
+.bar button{flex:0 1 auto}
+aside{display:grid;gap:14px}
+aside .seg button{flex:1;padding:4px 6px}
+.meter{display:grid;gap:5px;font-size:14px}
+.meter div:first-child{display:flex;justify-content:space-between;gap:8px}
+.meter .t{height:12px;border-radius:6px;background:#1d0f0d;overflow:hidden}
+.meter .t i{display:block;height:100%;background:#fbeeda;transition:width .5s}
+.say{background:var(--ink);color:#33101a;border-radius:16px;padding:14px 16px;position:relative;min-height:92px}
+.say p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.say p+p{margin-top:8px}.say .q{color:#8d3346;font-size:14px}
+.say .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.say .acts button{background:#7c1428;color:#fff3e4}.say .acts button.go{background:var(--gold);color:var(--on)}
+form{display:flex;gap:8px}form input{flex:1;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--deep);padding:6px 12px;font-size:16px}
+form input::placeholder{color:var(--soft);opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{font-weight:500;font-size:14px;padding:4px 12px}
+.old{display:grid;gap:10px;font-size:14.5px;color:var(--soft);max-height:300px;overflow:auto;padding-right:6px;overscroll-behavior:contain}
+.old p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.old p.q{color:var(--ink)}
+.set{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14.5px}
+.set label{display:flex;align-items:center;gap:8px;min-height:44px}
+select{min-height:44px;border-radius:10px;border:0;background:var(--deep);padding:4px 10px;font-size:16px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);flex:none}
+.list{display:grid;gap:6px}.list button{display:flex;gap:12px;text-align:start;align-items:center;font-weight:500}
+.list button[aria-current=true]{background:var(--ink);color:var(--deep);font-weight:700}
+.list svg{width:22px;height:22px;flex:none}
+dl{margin:0;display:grid;gap:12px}dt{font-weight:700;color:var(--gold)}dd{margin:0}
+[hidden]{display:none!important}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr);gap:16px}.board,.bar{max-width:760px}}
+@media(max-width:620px){header{padding:10px 12px 8px;gap:8px 10px}h1{font-size:26px}h1 svg{width:34px;height:34px}main{padding-inline:12px}header .sp{display:none}.bar{margin-top:12px}.bar p{flex-basis:100%}.bar button{flex:1 1 auto;padding-inline:10px}.score{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="sun" viewBox="-56 -56 112 112"><g fill="currentColor" id="blades"></g></symbol>
+  <radialGradient id="gA" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#f6e3c4"/><stop offset="1" stop-color="#cfa877"/></radialGradient>
+  <radialGradient id="gB" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#5d4a4d"/><stop offset=".55" stop-color="#2a1a1f"/><stop offset="1" stop-color="#0f070a"/></radialGradient>
+  <linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4022"/><stop offset="1" stop-color="#4b2314"/></linearGradient>
+  <linearGradient id="gF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8743f"/><stop offset="1" stop-color="#96562b"/></linearGradient>
+  <marker id="tip" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ffb957"/></marker>
+</defs></svg>
+<svg class="sun" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#sun" x="-50" y="-50" width="100" height="100"/></svg>
+
+<header>
+  <h1><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 9l2-7 5 4 5-4 2 7z" fill="#c9283f"/><circle cx="24" cy="27" r="19" fill="#d9304a"/><path d="M24 13c9 1 13 8 12 16-2 8-8 11-13 11-6-2-10-7-10-13 1-8 5-13 11-14z" fill="#ffe2c4"/><g fill="#a50f2c"><ellipse cx="21" cy="20" rx="3" ry="4"/><ellipse cx="28" cy="20" rx="3" ry="4"/><ellipse cx="18" cy="28" rx="3" ry="4"/><ellipse cx="25" cy="28.500" rx="3" ry="4"/><ellipse cx="32" cy="27" rx="3" ry="4"/><ellipse cx="22" cy="36" rx="3" ry="3.500"/><ellipse cx="29" cy="35" rx="3" ry="3.500"/></g></svg>Նարդի</h1>
+  <div class="seg" role="group" aria-label="Խաղի տեսակը"><button id="vshort" type="button">Կարճ</button><button id="vlong" type="button">Երկար</button></div>
+  <span class="sp"></span>
+  <span class="score" id="score"></span>
+  <button id="fresh" type="button">Նոր խաղ</button>
+</header>
+
+<main>
+  <section aria-label="Խաղատախտակ">
+    <div class="board"><div class="shade"></div>
+      <svg id="wood" viewBox="0 0 990 756" aria-hidden="true"></svg>
+      <svg id="play" viewBox="0 0 990 756" role="group" aria-label="Նարդու տախտակ"><g id="marks"></g><g id="men"></g><g id="dice"></g><g id="arrows"></g><g id="fly"></g><g id="zones"></g></svg>
+    </div>
+    <div class="bar">
+      <p id="status" role="status"></p>
+      <button id="undo" type="button">Հետ</button>
+      <button id="hint" type="button">Հուշիր</button>
+      <button id="main" type="button" class="go">Գցել զառը</button>
+    </div>
+  </section>
+
+  <aside>
+    <div class="seg" role="tablist" aria-label="Բաժիններ">
+      <button id="tab-game" role="tab" type="button">Մարզիչ</button><button id="tab-lessons" role="tab" type="button">Դասեր</button><button id="tab-rules" role="tab" type="button">Կանոններ</button>
+    </div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div id="p-game" style="display:grid;gap:14px">
+      <div class="meter"><div><span id="mt"></span><span id="mars"></span></div><div class="t"><i id="mb"></i></div></div>
+      <div id="chat" hidden style="display:grid;gap:8px">
+        <form id="ask"><input id="q" maxlength="400" autocomplete="off" placeholder="Հարցրու ինձ խաղի մասին" aria-label="Հարց Claude-ին"><button class="go">Հարցնել</button></form>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="set">
+        <label>Իմ ուժը <select id="level"><option value="0">Հեշտ</option><option value="1">Միջին</option><option value="2">Ուժեղ</option></select></label>
+        <label><input type="checkbox" id="teach"> Սխալվելիս կանգնեցրու ինձ</label>
+      </div>
+      <div class="old" id="old" tabindex="0" aria-label="Նախորդ հաղորդագրությունները"></div>
+    </div>
+    <div id="p-lessons" class="list" hidden></div>
+    <dl id="p-rules" hidden></dl>
+  </aside>
+</main>
+
+<script src="engine.js"></script>
+<script src="weights.js"></script>
+<script src="coach.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
