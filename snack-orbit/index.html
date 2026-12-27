@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Snack Orbit</title>
+<meta name="claude:search" content="Snack Orbit, a one-tap arcade game. A hungry comet circles planets made of food (donut, pizza, sushi, kiwi), eats them bite by bite, and jumps to the next one on a tap. It has endless and daily courses, cherries that unlock comet colours, and a shop receipt as the score screen. Bright candy colours, cartoon style; similar to orbit jumping and timing games.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Modak&display=swap">
+<style>
+:root{color-scheme:light;--cream:#fff6e0;--ink:#2b1420;--cherry:#d3183f;--deep:#8c0d2b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#0d6d78;color:var(--cream);font:600 17px/1.35 Fredoka,"Trebuchet MS",sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+canvas{display:block}
+#game{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.big{min-height:56px;padding:8px 22px;border-radius:28px;font-size:21px;font-weight:700;background:var(--cherry);color:#fff;box-shadow:0 5px 0 var(--deep)}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
+.pale{background:var(--cream);color:var(--ink);box-shadow:0 5px 0 #d9b98a}
+.pale:active{box-shadow:0 1px 0 #d9b98a}
+.big small{display:block;font-size:14px;font-weight:600;line-height:1.1}
+
+#hud{position:fixed;inset:0 0 auto;padding:12px 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;pointer-events:none}
+#hud button{pointer-events:auto}
+#score{font:700 54px/.95 Fredoka,sans-serif;text-align:center;text-shadow:0 4px 0 rgba(43,20,32,.45)}
+#mult{justify-self:center;grid-column:2;padding:1px 12px;border-radius:14px;background:#ffd23f;color:var(--ink);font-size:18px;font-weight:700}
+#basket{display:flex;align-items:center;gap:6px;height:44px;font-size:20px;text-shadow:0 2px 0 rgba(43,20,32,.45)}
+.tools{justify-self:end;display:flex;gap:4px}
+.tool{width:44px;height:44px;border-radius:22px;background:rgba(43,20,32,.32);display:grid;place-items:center}
+.tool svg{width:22px;height:22px;fill:none;stroke:var(--cream);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.off .on,.tool:not(.off) .no{display:none}
+
+#menu{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;text-align:center;padding:clamp(10px,3vh,34px) 16px clamp(14px,3vh,30px);pointer-events:none}
+#menu button{pointer-events:auto}
+h1{margin:0;font:400 clamp(52px,min(17vw,13vh),118px)/.8 Modak,Fredoka,sans-serif;text-shadow:0 .055em 0 var(--deep),0 .1em 0 rgba(43,20,32,.35)}
+h1 span{display:block}
+#stage{width:100%}
+.panel{width:min(420px,100%);display:grid;gap:12px}
+.panel p{margin:0;text-shadow:0 1px 0 rgba(43,20,32,.4);text-wrap:balance}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#skins{display:flex;justify-content:center;gap:4px}
+#skins button{width:60px;height:62px;border-radius:18px;display:grid;justify-items:center;align-content:center;font-size:14px;line-height:1}
+#skins button[aria-pressed=true]{background:rgba(255,246,224,.28)}
+#skins canvas{width:48px;height:38px}
+#skins .shut canvas{opacity:.45}
+#menu .tool{position:absolute;right:14px;top:12px}
+
+.cover{position:fixed;inset:0;display:grid;place-items:center;padding:14px;background:rgba(43,20,32,.45);overflow-y:auto}
+.slip{width:min(330px,100%);color:var(--ink);background:#fffdf6;padding:18px 20px 26px;filter:none;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px))}
+.slip h2{margin:0;text-align:center;font:400 32px/1 Modak,Fredoka,sans-serif;color:var(--cherry)}
+.slip p{margin:2px 0 8px;text-align:center;font-size:15px}
+.slip table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;border-block:2px dashed #cbb9a4}
+.slip td{padding:2px 0}.slip tr:first-child td{padding-top:7px}.slip tr:last-child td{padding-bottom:7px}
+.slip td:nth-child(2){text-align:center;width:44px}.slip td:last-child{text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:20px;margin-top:6px}
+.total b{font-size:50px;line-height:1.1}
+#record{font-weight:700}
+.acts{width:min(330px,100%);display:grid;gap:12px;margin-top:14px}
+.acts div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acts .pale{font-size:17px;min-height:50px;padding:6px 10px}
+@media(max-height:560px){.panel p,#skins{display:none}h1 span{display:inline}h1{font-size:min(11vw,64px)}}
+@media(prefers-reduced-motion:no-preference){.slip{animation:print .35s ease-out}@keyframes print{from{transform:translateY(-40px)}}}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Snack Orbit game. Tap, click or press space to jump."></canvas>
+
+<header id="hud" hidden>
+  <div id="basket"><canvas id="pip" width="60" height="60" style="width:30px;height:30px"></canvas><span id="cherries">0</span></div>
+  <div id="score">0</div>
+  <div class="tools">
+    <button class="tool sound" id="sound1" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="on" d="M17 9q2 3 0 6"/><path class="no" d="M17 10l4 4m0-4l-4 4"/></svg></button>
+    <button class="tool" id="stop" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  </div>
+  <div id="mult" hidden></div>
+</header>
+
+<main id="menu">
+  <h1><span>Snack</span> <span>Orbit</span></h1>
+  <div id="stage"></div>
+  <div class="panel">
+    <p>Tap to jump to the next snack. Stay longer to eat more, but leave before it’s gone.</p>
+    <div id="skins" role="group" aria-label="Comet colour"></div>
+    <div class="modes">
+      <button class="big" id="play">Play<small id="top"></small></button>
+      <button class="big pale" id="daily">Daily<small id="today"></small></button>
+    </div>
+  </div>
+  <button class="tool sound" id="sound2" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="on" d="M17 9q2 3 0 6"/><path class="no" d="M17 10l4 4m0-4l-4 4"/></svg></button>
+</main>
+
+<section id="over" class="cover" hidden aria-live="polite"><div style="display:grid;justify-items:center;width:100%">
+  <div class="slip">
+    <h2>Snack Orbit</h2>
+    <p id="slipinfo"></p>
+    <table><tbody id="lines"></tbody></table>
+    <div class="total"><span>Total</span><b id="total"></b></div>
+    <div id="record"></div>
+  </div>
+  <div class="acts">
+    <button class="big" id="again">Play again</button>
+    <div><button class="big pale" id="copy">Copy result</button><button class="big pale" id="home">Menu</button></div>
+  </div>
+</div></section>
+
+<section id="paused" class="cover" hidden><div class="acts">
+  <button class="big" id="resume">Continue</button>
+  <button class="big pale" id="quit">Menu</button>
+</div></section>
+
+<script src="core.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
