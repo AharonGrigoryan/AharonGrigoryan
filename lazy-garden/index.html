@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lazy Garden Hacks</title>
+<meta name="claude:search" content="Lazy Garden Hacks, a small shop and tips site for home gardeners. It explains how an olla, a buried clay pot, waters plants, works out how many pots a garden bed needs, and sells a printable PDF guide. Illustrated cartoon garden with a cutaway of the soil. Also known as a landing page or link-in-bio store.">
+<meta name="description" content="Garden tricks that save you work. Learn how a buried clay pot waters your plants, and get the printable guide.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#23150e;--soil:#432719;--cream:#fff8e8;--sun:#ffd83a;--fence:#1b7d84;--clay:#b4532a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--soil);color:var(--ink);font:500 17px/1.55 Montserrat,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,50px)}
+h3{margin:0 0 4px;font-size:19px;font-weight:800;line-height:1.25}
+p{margin:0}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:max(20px,4vw)}
+.band{padding-block:clamp(44px,6vw,84px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 28px;border:3px solid var(--ink);border-radius:30px;background:var(--sun);color:var(--ink);font:800 18px/1.2 Montserrat,sans-serif;text-decoration:none;box-shadow:0 5px 0 var(--ink);cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn[aria-disabled=true]{background:#e9dcc0;box-shadow:none;cursor:default;transform:none}
+
+.hero{position:relative;height:clamp(560px,74vw,900px);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:16%;background:linear-gradient(transparent,var(--soil))}
+.title{position:relative;z-index:1;text-align:center;padding:clamp(18px,3.4vw,46px) 16px 0}
+.title h1{font-size:clamp(46px,9.4vw,118px);color:var(--sun);-webkit-text-stroke:.17em var(--ink);paint-order:stroke fill;letter-spacing:.01em}
+.title p{display:inline-block;margin-top:12px;padding:8px 20px;border:3px solid var(--ink);border-radius:24px;background:var(--cream);font-weight:800;font-size:clamp(16px,1.8vw,20px);line-height:1.3;text-wrap:balance}
+
+.how{color:var(--cream);padding-top:clamp(14px,2vw,30px)}
+.how .go{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:clamp(44px,6vw,76px)}
+.how .btn.ghost{background:transparent;color:var(--cream);border-color:var(--cream);box-shadow:none}
+.how h2{color:var(--sun)}
+.how .lead{max-width:640px;margin:12px 0 30px;font-size:19px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.steps img{width:100%;aspect-ratio:1/1;object-fit:cover;border:3px solid var(--ink);border-radius:22px;margin-bottom:14px}
+
+.shop{background:var(--cream)}
+.product{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.pages{position:relative;aspect-ratio:1/1;max-width:500px;width:100%;margin-inline:auto}
+.pages img{position:absolute;border:3px solid var(--ink);border-radius:8px;box-shadow:0 10px 24px rgba(35,21,14,.25)}
+.pages img:nth-child(1){width:42%;right:1%;top:4%;transform:rotate(8deg)}
+.pages img:nth-child(2){width:42%;right:3%;bottom:3%;transform:rotate(3deg)}
+.pages img:nth-child(3){width:58%;left:2%;top:11%;transform:rotate(-4deg)}
+.shop h2{color:var(--clay)}
+.shop ul{margin:18px 0 24px;padding:0;list-style:none;display:grid;gap:10px}
+.shop li{padding-left:34px;position:relative}
+.shop li::before{content:"";position:absolute;left:4px;top:5px;width:9px;height:15px;border:solid var(--fence);border-width:0 5px 5px 0;transform:rotate(42deg)}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+.price{font:400 46px/1 "Luckiest Guy",Impact,sans-serif;padding-top:8px}
+.small{font-size:15px;margin-top:16px}
+
+.plan{background:var(--fence);color:#fff}
+.plan .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:26px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px;align-content:end}
+input,select{width:100%;min-height:50px;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:700 18px Montserrat,sans-serif}
+#answer{margin:26px 0 8px;font:400 clamp(40px,6vw,64px)/1 "Luckiest Guy",Impact,sans-serif;color:var(--sun)}
+#bed{width:100%;max-height:440px;display:block}
+
+.faq{background:var(--cream)}
+.faq h2{color:var(--clay);margin-bottom:22px}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,64px)}
+footer{color:var(--cream);padding-block:34px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+footer img{width:64px;height:64px;border-radius:50%;border:3px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:14px;font:400 24px/1 "Luckiest Guy",Impact,sans-serif;color:var(--sun)}
+.brand span{padding-top:6px}
+footer p{font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:30px}.product,.plan .cols,.qs{grid-template-columns:minmax(0,1fr)}.steps img{aspect-ratio:5/4}.hero{height:min(150vw,640px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <picture><source media="(max-width:760px)" srcset="img/hero-phone.webp"><img src="img/hero.webp" alt="Cutaway of a garden: a clay pot full of water is buried between tomato and pepper plants, and their roots reach for it"></picture>
+  <div class="title"><h1>Lazy Garden<br>Hacks</h1><p>Garden tricks that save you work</p></div>
+</header>
+
+<main>
+<section class="how"><div class="wrap band" style="padding-top:0">
+  <div class="go"><a class="btn" href="#guide">Get the olla guide</a><a class="btn ghost" href="#plan">Plan your bed</a></div>
+  <h2>Bury a pot, water less often</h2>
+  <p class="lead">It’s called an olla (say “OH-yah”), and farmers wrote about it around 2,000 years ago. All you need is a plain clay pot with its drain hole closed.</p>
+  <div class="steps">
+    <div><img src="img/lens.webp" alt="Magnified pot wall with tiny pores between water and soil"><h3>The clay leaks, slowly</h3><p>Unglazed clay is full of holes too small to see. Water passes through the wall.</p></div>
+    <div><img src="img/dry.webp" alt="Water moving out of a buried pot into dry soil"><h3>Dry soil pulls water out</h3><p>When the soil dries, it draws from the pot. After rain it mostly stops.</p></div>
+    <div><img src="img/roots.webp" alt="Plant roots growing toward the buried pot"><h3>Roots grow to the pot</h3><p>Give it a few weeks. Plants drink underground, where sun and wind can’t take the water.</p></div>
+  </div>
+</div></section>
+
+<section class="shop" id="guide"><div class="wrap band product">
+  <div class="pages"><img src="img/page-7.webp" alt="Guide page: care through the season"><img src="img/page-6.webp" alt="Guide page: where the plants go"><img src="img/page-1.webp" alt="Cover of The Olla Guide"></div>
+  <div>
+    <h2>The olla guide</h2>
+    <p style="margin-top:10px;font-size:19px">A 9-page PDF that takes you from an empty pot to a bed that needs you less.</p>
+    <ul>
+      <li>Shopping list, and a quick test to tell if a pot will work</li>
+      <li>Six illustrated steps, from sealing the hole to the lid</li>
+      <li>Which plants suit an olla, which don’t, and where to put them</li>
+      <li>What to do when it empties too fast, or not at all</li>
+      <li>Frost care, plus a refill log to print</li>
+    </ul>
+    <div class="buy"><span class="price" id="price"></span><a class="btn" id="buy">Buy the PDF</a></div>
+    <p class="small">Instant download. Read it on your phone or print it on US Letter paper.</p>
+  </div>
+</div></section>
+
+<section class="plan" id="plan"><div class="wrap band">
+  <h2>How many pots does your bed need?</h2>
+  <div class="cols">
+    <div>
+      <div class="fields">
+        <label for="len">Length, feet<input id="len" type="number" inputmode="numeric" min="1" max="16" value="8"></label>
+        <label for="wid">Width, feet<input id="wid" type="number" inputmode="numeric" min="1" max="16" value="4"></label>
+        <label for="pot">Pot width<select id="pot"><option value="6">6 in</option><option value="8">8 in</option><option value="10">10 in</option><option value="12" selected>12 in</option></select></label>
+      </div>
+      <p id="answer" aria-live="polite"></p>
+      <p id="why"></p>
+      <p class="small">Based on the University of Arizona’s rule of thumb that an olla waters a circle about twice its own width. If you only plant around the pots, you can use fewer.</p>
+    </div>
+    <svg id="bed" role="img" aria-label="Bed seen from above with the pots in place"></svg>
+  </div>
+</div></section>
+
+<section class="faq"><div class="wrap band">
+  <h2>Before you dig</h2>
+  <div class="qs">
+    <div><h3>How much water does it save?</h3><p>The University of Arizona reports 60 to 70% less than a watering can, citing one 2017 study. Your soil, weather and plants will change that.</p></div>
+    <div><h3>Will it bring mosquitoes?</h3><p>Not if it’s covered. Put a clay saucer over the opening and a stone on top.</p></div>
+    <div><h3>Can I use a glazed pot?</h3><p>No. Glaze seals the clay, so the water can’t get out. You need plain, unglazed terracotta.</p></div>
+    <div><h3>What about winter?</h3><p>Empty it before the first frost, because freezing water can crack it. Where the ground freezes hard, dig it up and store it dry.</p></div>
+    <div><h3>Does it work for lettuce?</h3><p>Not as well. Lettuce and spinach have shallow roots. Tomatoes, peppers and squash are a better match.</p></div>
+    <div><h3>Can I stop watering right away?</h3><p>No. New plants need a month or more for their roots to find the pot. Water from above until then.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div class="brand"><img src="img/logo.webp" alt=""><span>Lazy Garden Hacks</span></div><p id="social"></p></div></footer>
+
+<script>
+{
+// ---- change these three lines to open the shop ----
+const PRICE = '$5';
+const CHECKOUT = '';      // the product link from Gumroad, e.g. 'https://yourname.gumroad.com/l/olla'
+const INSTAGRAM = '';     // the page's name without @, once it exists
+
+const $ = id => document.getElementById(id);
+$('price').textContent = PRICE;
+if (CHECKOUT) { $('buy').href = CHECKOUT; $('buy').target = '_blank'; $('buy').rel = 'noopener'; }
+else { $('buy').textContent = 'Opens soon'; $('buy').setAttribute('aria-disabled', 'true'); }
+if (INSTAGRAM) {
+  const a = document.createElement('a'); a.href = 'https://www.instagram.com/' + INSTAGRAM + '/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '@' + INSTAGRAM + ' on Instagram';
+  $('social').append(a);
+}
+
+const feet = id => Math.max(1, Math.min(16, Math.round(+$(id).value) || 1));
+function plan() {
+  const L = feet('len') * 12, W = feet('wid') * 12, pot = +$('pot').value, reach = pot * 2;
+  const across = Math.ceil(L / reach), down = Math.ceil(W / reach), n = across * down;
+  $('answer').textContent = n + (n === 1 ? ' pot' : ' pots');
+  $('why').textContent = `Each ${pot}-inch pot keeps a circle about ${reach} inches wide damp. Place the pots about ${Math.round(L / across)} inches apart along the bed.`;
+  const edge = Math.max(L, W) * .015, pots = [];
+  for (let i = 0; i < across; i++) for (let j = 0; j < down; j++) {
+    const x = (i + .5) * L / across, y = (j + .5) * W / down;
+    pots.push(`<circle cx="${x}" cy="${y}" r="${reach / 2 * .97}" fill="#38200f"/><circle cx="${x}" cy="${y}" r="${pot / 2 * .94}" fill="#d0713f" stroke="#23150e" stroke-width="${pot * .07}"/><circle cx="${x}" cy="${y}" r="${pot * .32}" fill="#5cb4dc" stroke="#23150e" stroke-width="${pot * .05}"/>`);
+  }
+  const bed = $('bed'); bed.setAttribute('viewBox', `${-edge * 2} ${-edge * 2} ${L + edge * 4} ${W + edge * 4}`);
+  bed.innerHTML = `<defs><clipPath id="in"><rect width="${L}" height="${W}"/></clipPath></defs><rect x="${-edge}" y="${-edge}" width="${L + edge * 2}" height="${W + edge * 2}" rx="${edge}" fill="#c98a4b" stroke="#23150e" stroke-width="${edge * .6}"/><rect width="${L}" height="${W}" fill="#7a4e33"/><g clip-path="url(#in)">${pots.join('')}</g>`;
+}
+for (const id of ['len', 'wid', 'pot']) $(id).addEventListener('input', plan);
+for (const id of ['len', 'wid']) $(id).addEventListener('change', () => { $(id).value = feet(id); plan(); });
+plan();
+
+// after an update of the page, put back what was typed
+const hot = window.claude?.hot;
+hot?.snapshot(() => ({ len: $('len').value, wid: $('wid').value, pot: $('pot').value }));
+const back = d => { if (d?.pot) { for (const id of ['len', 'wid', 'pot']) $(id).value = d[id]; plan(); } };
+if (hot?.ready) hot.ready(back); else back(hot?.data);
+}
+</script>
+</body>
+</html>
